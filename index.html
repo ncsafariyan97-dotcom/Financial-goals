@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Lab | Financial Goals</title>
+<style>
+:root{--navy:#101a35;--navy2:#18264a;--blue:#8fc5ff;--lav:#c7b8ff;--mint:#9ce5d2;--ink:#f7f8ff;--muted:#b9c3dc;--line:rgba(255,255,255,.14);--gold:#f3d58b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:#080f22;color:var(--ink);overflow:hidden}
+.deck{height:100%;display:flex;align-items:center;justify-content:center;padding:22px}
+.slide{display:none;position:relative;width:min(1180px,96vw);height:min(665px,90vh);min-height:500px;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:48px 58px;background:radial-gradient(circle at 88% 12%,rgba(143,197,255,.18),transparent 27%),radial-gradient(circle at 8% 90%,rgba(199,184,255,.15),transparent 30%),linear-gradient(135deg,#152344,#0d1730 68%,#111d3b);box-shadow:0 28px 90px rgba(0,0,0,.4)}
+.slide.active{display:flex;flex-direction:column;animation:enter .35s ease}@keyframes enter{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide:before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.055);border-radius:20px;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);font-weight:800}
+.num{font-size:12px;color:var(--muted);letter-spacing:1px}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:42px 0 18px;max-width:850px}
+h2{font-size:clamp(30px,4vw,48px);letter-spacing:-1px;margin:24px 0 22px}
+h3{font-size:19px;margin:0 0 10px;color:var(--blue)}
+p{font-size:18px;line-height:1.55;color:#e3e9f8;margin:8px 0}
+.sub{font-size:22px;color:var(--muted);max-width:720px}
+.accent{color:var(--mint)}.gold{color:var(--gold)}
+.footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:#8f9bb9;font-size:12px;position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;z-index:1}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:rgba(255,255,255,.065);border:1px solid var(--line);border-radius:17px;padding:17px 19px;min-width:0}
+.card p{font-size:15px;margin:5px 0;color:#d5def2}
+.word{font-size:19px;font-weight:800;color:#fff}.phon{font-size:12px;color:var(--lav);margin-left:7px;font-weight:500}
+.meaning{color:var(--muted);font-size:14px;margin-top:5px}
+.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:rgba(143,197,255,.12);color:var(--blue);font-size:12px;font-weight:700;margin:4px 5px 4px 0}
+.pill{display:inline-block;border:1px solid rgba(156,229,210,.35);color:var(--mint);padding:8px 12px;border-radius:99px;font-size:14px;margin:5px}
+.quote{font-size:25px;line-height:1.45;font-weight:650;border-left:3px solid var(--mint);padding:8px 0 8px 22px;margin:14px 0;color:#fff}
+.prompt{background:rgba(199,184,255,.10);border:1px solid rgba(199,184,255,.25);padding:18px 20px;border-radius:16px;margin:9px 0}
+.prompt strong{color:var(--lav)}
+ul{padding-left:22px;margin:8px 0}li{font-size:16px;line-height:1.5;margin:6px 0;color:#e1e8f7}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.step{padding:15px;border-radius:14px;background:rgba(255,255,255,.06);border-top:3px solid var(--blue)}
+.step b{display:block;color:var(--mint);font-size:13px;margin-bottom:8px}
+.step span{font-size:14px;color:#e4eaf8}
+.controls{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(11,19,40,.9);border:1px solid var(--line);padding:8px 12px;border-radius:99px;z-index:5;backdrop-filter:blur(12px)}
+button{border:0;background:rgba(255,255,255,.1);color:white;padding:9px 15px;border-radius:99px;cursor:pointer;font-weight:700}
+button:hover{background:rgba(143,197,255,.25)}button:disabled{opacity:.3;cursor:default}
+#progress{width:90px;height:4px;background:#34415f;border-radius:9px;overflow:hidden}#bar{height:100%;width:0;background:var(--mint);transition:width .25s}
+.small{font-size:13px!important;color:var(--muted)!important}
+.big-number{font-size:64px;font-weight:900;color:rgba(143,197,255,.25);line-height:1}
+@media(max-width:700px){.deck{padding:8px}.slide{width:100%;height:calc(100vh - 76px);min-height:0;padding:27px 24px;border-radius:18px;overflow:auto}.grid,.grid.three{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}h1{margin-top:35px}.card{padding:12px}.card p,li{font-size:13px}p{font-size:15px}.quote{font-size:19px}.footer{padding-top:18px}}
+@media(max-width:430px){.grid,.grid.three{grid-template-columns:1fr}.slide{padding:23px 19px}.sub{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide active">
+ <div class="top"><span class="kicker">Speaking Lab · Topic 01</span><span class="num">01 / 12</span></div>
+ <h1>FINANCIAL<br><span class="accent">GOALS</span></h1>
+ <p class="sub">Dream bigger. Spend smarter. Build a future you feel secure about.</p>
+ <div style="margin-top:25px"><span class="pill">Money & lifestyle</span><span class="pill">Plans & priorities</span><span class="pill">Fluency practice</span></div>
+ <div style="margin-top:auto;display:flex;gap:16px;align-items:center"><div class="big-number">01</div><p>Think beyond “I want to be rich.”<br><b class="gold">What does financial success actually mean to you?</b></p></div>
+ <div class="footer"><span>DISCUSS · DEVELOP · DELIVER</span><span>Use the arrows or keyboard ← →</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">01 · Warm-up</span><span class="num">02 / 12</span></div>
+ <h2>Start with a <span class="accent">big question.</span></h2>
+ <div class="quote">“If you suddenly received €10,000, what would you do with it?”</div>
+ <div class="grid">
+  <div class="card"><h3>Go beyond the obvious</h3><ul><li>Would you save, invest, spend or donate it?</li><li>Would you tell anyone?</li><li>Would your decision change if you had debts?</li></ul></div>
+  <div class="card"><h3>Useful follow-up questions</h3><ul><li>Why is that your priority?</li><li>What would you sacrifice?</li><li>How would this affect your future?</li></ul></div>
+ </div>
+ <div class="footer"><span>Speak for 45–60 seconds</span><span>Warm-up</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">02 · Brainstorm</span><span class="num">03 / 12</span></div>
+ <h2>What can financial goals include?</h2>
+ <div class="grid three">
+  <div class="card"><h3>Security</h3><p>Build an emergency fund</p><p>Pay off debt</p><p>Have a stable income</p><p>Save for retirement</p></div>
+  <div class="card"><h3>Big purchases</h3><p>Buy a house</p><p>Buy a car</p><p>Travel abroad</p><p>Start a business</p></div>
+  <div class="card"><h3>Personal growth</h3><p>Pay for further education</p><p>Learn a new skill</p><p>Become financially independent</p><p>Support family</p></div>
+  <div class="card"><h3>Daily habits</h3><p>Stick to a budget</p><p>Cut unnecessary expenses</p><p>Avoid impulse buying</p><p>Track spending</p></div>
+  <div class="card"><h3>Long-term plans</h3><p>Invest regularly</p><p>Build wealth</p><p>Own property</p><p>Retire comfortably</p></div>
+  <div class="card"><h3>Giving back</h3><p>Donate to charity</p><p>Help loved ones</p><p>Fund a meaningful cause</p><p>Give children opportunities</p></div>
+ </div>
+ <div class="footer"><span>Choose your top three priorities</span><span>Idea bank</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">03 · Vocabulary</span><span class="num">04 / 12</span></div>
+ <h2>Money vocabulary that sounds <span class="accent">natural.</span></h2>
+ <div class="grid">
+  <div class="card"><div class="word">Savings <span class="phon">/ˈseɪvɪŋz/</span></div><div class="meaning">Money you keep for future use.</div><p>I'm trying to build up my savings.</p></div>
+  <div class="card"><div class="word">Income <span class="phon">/ˈɪnkʌm/</span></div><div class="meaning">Money you receive, especially from work.</div><p>I'd like to have a steady source of income.</p></div>
+  <div class="card"><div class="word">Expenses <span class="phon">/ɪkˈspensɪz/</span></div><div class="meaning">The money you spend.</div><p>I need to keep my monthly expenses under control.</p></div>
+  <div class="card"><div class="word">Debt <span class="phon">/det/</span></div><div class="meaning">Money that you owe.</div><p>One of my goals is to get out of debt.</p></div>
+  <div class="card"><div class="word">Investment <span class="phon">/ɪnˈvestmənt/</span></div><div class="meaning">Money put into something to make a profit.</div><p>Property can be a long-term investment.</p></div>
+  <div class="card"><div class="word">Emergency fund <span class="phon">/ɪˈmɜːdʒənsi fʌnd/</span></div><div class="meaning">Savings for unexpected situations.</div><p I'd feel safer with an emergency fund.</p></div>
+ </div>
+ <div class="footer"><span>Say each word, then personalise the example</span><span>Vocabulary</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">04 · Powerful phrases</span><span class="num">05 / 12</span></div>
+ <h2>Talk about money like a <span class="accent">confident speaker.</span></h2>
+ <div class="grid">
+  <div class="card"><div class="word">Make ends meet</div><div class="meaning">Have just enough money to pay for basic things.</div><p>It can be difficult to make ends meet when prices keep rising.</p></div>
+  <div class="card"><div class="word">Live within your means</div><div class="meaning">Spend no more than you can afford.</div><p>I try to live within my means rather than rely on credit.</p></div>
+  <div class="card"><div class="word">Set money aside</div><div class="meaning">Save money for a particular purpose.</div><p>I set money aside every month for travelling.</p></div>
+  <div class="card"><div class="word">Build a nest egg</div><div class="meaning">Save money for the future.</div><p>I'm hoping to build a nest egg before I retire.</p></div>
+  <div class="card"><div class="word">Tighten your belt</div><div class="meaning">Spend less because money is limited.</div><p>We had to tighten our belts after the rent went up.</p></div>
+  <div class="card"><div class="word">A rainy-day fund</div><div class="meaning">Savings for difficult or unexpected times.</div><p>Everyone should have a rainy-day fund if possible.</p></div>
+ </div>
+ <div class="footer"><span>Challenge: use two phrases in one answer</span><span>Expressions</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">05 · Collocations</span><span class="num">06 / 12</span></div>
+ <h2>Make your English sound <span class="accent">more fluent.</span></h2>
+ <div class="grid three">
+  <div class="card"><h3>With SAVE</h3><p>save up for a deposit</p><p>save for retirement</p><p>save a fixed amount</p><p>save on expenses</p></div>
+  <div class="card"><h3>With MONEY</h3><p>manage money wisely</p><p>waste money on</p><p>spend money on</p><p>be worth the money</p></div>
+  <div class="card"><h3>With FINANCIAL</h3><p>financial security</p><p>financial freedom</p><p>financial stability</p><p>financial burden</p></div>
+  <div class="card"><h3>With DEBT</h3><p>get into debt</p><p>get out of debt</p><p>pay off a debt</p><p>be heavily in debt</p></div>
+  <div class="card"><h3>With BUDGET</h3><p>stick to a budget</p><p>draw up a budget</p><p>go over budget</p><p>be on a tight budget</p></div>
+  <div class="card"><h3>With GOAL</h3><p>set a realistic goal</p><p>achieve a goal</p><p>work towards a goal</p><p>reach a financial milestone</p></div>
+ </div>
+ <div class="footer"><span>Build your own sentence with each group</span><span>Collocations</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">06 · Sentence starters</span><span class="num">07 / 12</span></div>
+ <h2>How to <span class="accent">start</span> your answer.</h2>
+ <div class="grid">
+  <div class="card"><h3>Giving your main goal</h3><p>One of my main financial goals is to…</p><p>At this stage of my life, I'm focused on…</p><p>If I had to prioritise one thing, it would be…</p></div>
+  <div class="card"><h3>Explaining why</h3><p>The main reason behind this is that…</p><p>This matters to me because…</p><p>What motivates me most is…</p></div>
+  <div class="card"><h3>Talking about the future</h3><p>In the next five years, I'd like to…</p><p>Further down the line, I hope to…</p><p>My ultimate aim is to…</p></div>
+  <div class="card"><h3>Being realistic</h3><p>Realistically speaking, I know that…</p><p>I'm aware that this won't happen overnight.</p><p>It may take time, but I'm determined to…</p></div>
+ </div>
+ <div class="footer"><span>Complete three starters with true information</span><span>Fluency toolkit</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">07 · Advanced structures</span><span class="num">08 / 12</span></div>
+ <h2>Upgrade your <span class="accent">sentences.</span></h2>
+ <div class="grid">
+  <div class="card"><h3>I'd rather … than …</h3><p>I'd rather save for a house than spend money on luxury items.</p></div>
+  <div class="card"><h3>One thing I can't afford to do is …</h3><p>One thing I can't afford to do is ignore my future financial needs.</p></div>
+  <div class="card"><h3>Not only … but also …</h3><p>Saving regularly not only gives me security but also reduces stress.</p></div>
+  <div class="card"><h3>If I were to …, I would …</h3><p>If I were to receive a pay rise, I would put some of it into savings.</p></div>
+  <div class="card"><h3>As long as …, …</h3><p>As long as I manage my spending, I can make steady progress.</p></div>
+  <div class="card"><h3>What matters most to me is …</h3><p>What matters most to me is having enough freedom to make my own choices.</p></div>
+ </div>
+ <div class="footer"><span>Accuracy first: complete the structure correctly</span><span>Complex sentences</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">08 · Linking ideas</span><span class="num">09 / 12</span></div>
+ <h2>Connect your ideas <span class="accent">smoothly.</span></h2>
+ <div class="grid three">
+  <div class="card"><h3>Adding</h3><p>On top of that, …</p><p>Another thing I'd like to do is…</p><p>What's more, …</p></div>
+  <div class="card"><h3>Contrasting</h3><p>Having said that, …</p><p>On the other hand, …</p><p>Although …, …</p></div>
+  <div class="card"><h3>Giving examples</h3><p>For instance, …</p><p>A good example of this is…</p><p>To give you an example, …</p></div>
+  <div class="card"><h3>Explaining results</h3><p>As a result, …</p><p>This means that…</p><p>That way, …</p></div>
+  <div class="card"><h3>Prioritising</h3><p>Above all, …</p><p>My top priority is…</p><p>If I had to choose, …</p></div>
+  <div class="card"><h3>Concluding</h3><p>All in all, …</p><p>Ultimately, …</p><p>At the end of the day, …</p></div>
+ </div>
+ <div class="footer"><span>Don't force a linker into every sentence</span><span>Coherence</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">09 · Model answer</span><span class="num">10 / 12</span></div>
+ <h2>A strong sample answer</h2>
+ <div class="prompt">
+  <p>“One of my main financial goals is to become financially independent. At this stage of my life, I don't necessarily want to be wealthy; I'd rather have enough savings to feel secure and make my own decisions.</p>
+  <p>To begin with, I'd like to build an emergency fund and set money aside every month. That way, I wouldn't have to panic if an unexpected expense came up. Further down the line, I'd love to save for a home because having a place of my own would give me a real sense of stability.</p>
+  <p>Having said that, I know these goals won't happen overnight. I need to stick to a realistic budget, avoid impulse buying and possibly find ways to increase my income. Ultimately, financial freedom means having choices, not simply having a lot of money.”</p>
+ </div>
+ <p class="small">Notice: clear goal → reasons → practical steps → realistic challenge → personal conclusion.</p>
+ <div class="footer"><span>Identify 5 useful phrases in the answer</span><span>Model response</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">10 · Speaking challenge</span><span class="num">11 / 12</span></div>
+ <h2>Your turn: speak for <span class="accent">90 seconds.</span></h2>
+ <div class="quote">“What are your most important financial goals, and what are you doing to achieve them?”</div>
+ <div class="grid">
+  <div class="card"><h3>Include these points</h3><ul><li>Your short-term goal</li><li>Your long-term goal</li><li>Why each goal matters</li><li>Steps you can take</li><li>One possible obstacle</li></ul></div>
+  <div class="card"><h3>Speaking targets</h3><ul><li>Use 3 collocations</li><li>Use 2 linking expressions</li><li>Use 1 advanced structure</li><li>Give a specific example</li><li>Finish with a clear final thought</li></ul></div>
+ </div>
+ <div class="footer"><span>Partner: listen and note one strong phrase</span><span>Timed speaking</span></div>
+</section>
+
+<section class="slide">
+ <div class="top"><span class="kicker">11 · Discussion</span><span class="num">12 / 12</span></div>
+ <h2>Go deeper. <span class="accent">Think critically.</span></h2>
+ <div class="grid">
+  <div class="prompt"><strong>01</strong><p>Does money guarantee happiness? Why or why not?</p></div>
+  <div class="prompt"><strong>02</strong><p>Is it better to buy a home or rent one?</p></div>
+  <div class="prompt"><strong>03</strong><p>Should parents teach children about money at school?</p></div>
+  <div class="prompt"><strong>04</strong><p>Why do some people struggle to save money?</p></div>
+  <div class="prompt"><strong>05</strong><p>Is financial security more important than doing a job you love?</p></div>
+  <div class="prompt"><strong>06</strong><p>Do social media and advertising encourage people to overspend?</p></div>
+ </div>
+ <div class="footer"><span>Give an opinion · explain · exemplify · qualify</span><span>Discussion</span></div>
+</section>
+</div>
+<div class="controls">
+ <button id="prev" onclick="move(-1)">← Back</button>
+ <div id="progress"><div id="bar"></div></div>
+ <span id="counter" style="font-size:12px;color:#b9c3dc;min-width:42px;text-align:center">1 / 12</span>
+ <button id="next" onclick="move(1)">Next →</button>
+ <button onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('counter').textContent=(current+1)+' / '+slides.length;document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1}
+function move(d){show(current+d)}
+function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){move(-1)}});
+let startX=0;document.addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>60)move(dx<0?1:-1)},{passive:true});
+show(0);
+</script>
+</body>
+</html>

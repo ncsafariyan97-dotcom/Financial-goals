@@ -1,2 +1,0 @@
-# Financial-goals
-Nc
